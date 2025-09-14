@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Gaming/tech font for special flash text -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet" />
+  <link rel="stylesheet" href="cora-brand.css">
+  <link rel="icon" type="image/png" href="image/icon.png">
+  <style>
+    :root {
+      --bg-primary: #0f1115;
+      --bg-secondary: #141823;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-primary: #e9edf3;
+      --text-secondary: #a8b3c7;
+  --accent: #22c55e;
+  --accent-2: #00d4ff;
+      --danger: #ff4d6d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+  /* font uses global Inter from cora-brand.css */
+  }
+    .hero-card {
+      background: var(--glass); border: 1px solid var(--glass-border); border-radius: 18px; padding: 18px;
+      display: grid; gap: 12px; grid-template-columns: 1fr 1fr; align-content: start;
+      box-shadow: 0 12px 36px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .hero-canvas {
+      background: linear-gradient(160deg, rgba(0,255,136,.09), rgba(0,212,255,.06));
+      border: 1px dashed rgba(0,255,136,.35); border-radius: 14px; height: 200px;
+      display: grid; place-items: center; color: var(--text-secondary);
+    }
+    .hero-points { display: grid; gap: 10px; }
+    .mini-point { display: flex; gap: 10px; align-items: flex-start; }
+    .badge { color: var(--accent); }
+
+  .section { padding: 72px 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+  .section-title { font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 18px; }
+    .muted { color: var(--text-secondary); }
+
+  /* Top navigation */
+  .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); background: rgba(0,0,0,.25); border-bottom: 1px solid var(--glass-border); }
+  .nav-inner { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text-primary); text-decoration: none; letter-spacing: .02em; }
+  .brand-badge { width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.3)); }
+  .nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; }
+  .nav-link { color: var(--text-secondary); text-decoration: none; padding: 8px 10px; border-radius: 8px; transition: color .15s ease, background .15s ease; }
+  .nav-link:hover { color: var(--text-primary); background: rgba(255,255,255,.06); }
+  .cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; color: #0b0d10; background: var(--accent); text-decoration: none; font-weight: 700; box-shadow: 0 8px 20px rgba(34,197,94,.22); border: 1px solid rgba(34,197,94,.6); }
+  .cta .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+  /* Hero section alignment */
+  .hero { padding: 72px 20px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: center; }
+  .hero-copy { display: grid; gap: 14px; }
+  .eyebrow { color: var(--accent); letter-spacing: .18em; text-transform: uppercase; font-weight: 700; font-size: .8rem; }
+  .tagline { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: .01em; line-height: 1.1; }
+  .subhead { color: var(--text-secondary); max-width: 70ch; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .hero-visual { display: grid; place-items: center; }
+  .hero-illustration { width: clamp(240px, 40vw, 360px); height: auto; filter: drop-shadow(0 18px 42px rgba(0,0,0,.45)); }
+  @media (max-width: 980px) { .hero { grid-template-columns: 1fr; text-align: left; } .hero-visual { order: -1; } }
+
+    .features-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px;
+    }
+    .feature-card {
+      grid-column: span 3; /* 4 cards per row on large screens */
+      background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px;
+      padding: 18px; transition: transform .2s ease, border-color .2s ease; height: 100%;
+      min-height: 260px; /* make cards taller for better presence */
+      display: flex; flex-direction: column;
+    }
+  @media (max-width: 1100px) { .feature-card { grid-column: span 6; } }
+  @media (max-width: 700px)  { .feature-card { grid-column: span 12; } }
+    .feature-card:hover { transform: translateY(-6px); border-color: rgba(0,255,136,.45); }
+    .feature-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .icon { font-family: 'Material Symbols Outlined'; font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+    .subjects {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px;
+    }
+    @media (max-width: 1100px) { .subjects { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .subjects { grid-template-columns: repeat(2, 1fr); } }
+    .subject-card {
+      background: var(--glass); border: 1px solid var(--glass-border); padding: 18px; border-radius: 14px; text-align: center;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .subject-card:hover { transform: translateY(-4px); border-color: rgba(0,255,136,.45); }
+
+    .split {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: center;
+    }
+    @media (max-width: 980px) { .split { grid-template-columns: 1fr; } }
+    .glass-panel {
+      background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px;
+    }
+
+    .cta-bar {
+      background: linear-gradient(90deg, rgba(0,255,136,.12), rgba(0,212,255,.14));
+      border: 1px solid rgba(0,255,136,.32); border-radius: 16px; padding: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--glass-border); margin-top: 40px; padding: 24px 20px; color: var(--text-secondary);
+      background: rgba(0,0,0,.2);
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  /* About section: make both cards equal size and responsive */
+  #about .split { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  #about .glass-panel { height: 100%; }
+  @media (max-width: 980px) { #about .split { grid-template-columns: 1fr; } }
+
+  /* Tech stacks cards: center icon with label below */
+  .subject-card.tech-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; }
+  .tech-icon { font-size: 40px; line-height: 1; display: block; }
+  .tech-label { font-weight: 600; }
+    @media (max-width: 980px) { #about .split { grid-template-columns: 1fr; } }
+
+      /* Avatar slider (Ben 10 watch vibe) */
+      .omni-section .container { display: grid; gap: 18px; }
+      .omni-wrap { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; }
+      .omni-btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text-primary); display: grid; place-items: center; cursor: pointer; transition: transform .15s ease, background .2s ease, border-color .2s ease; }
+      .omni-btn:hover { transform: translateY(-2px); background: rgba(34,197,94,.16); border-color: rgba(34,197,94,.45); }
+  .omni-dial { position: relative; width: clamp(220px, 40vw, 360px); aspect-ratio: 1/1; margin: 0 auto; display: grid; place-items: center; }
+      .omni-ring { position: absolute; inset: 0; border-radius: 50%; padding: 16px; box-sizing: border-box; z-index: 0; }
+      .omni-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(0,0,0,0) calc(58% - 2px), #39ff1450 58%, #39ff14 59%, #39ff14 62%, rgba(0,0,0,0) 63%);
+        box-shadow: 0 0 18px #22c55e80, inset 0 0 12px #22c55e66;
+        filter: drop-shadow(0 8px 18px rgba(0,0,0,.35));
+        animation: ringPulse 3.2s ease-in-out infinite;
+      }
+      .omni-ring::after { content: ""; position: absolute; inset: 6%; border-radius: 50%;
+        /* subtle neon ticks like watch glyphs */
+        background: repeating-conic-gradient(rgba(57,255,20,.6) 0 6deg, transparent 6deg 22deg);
+        -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 70%, #000 71%);
+                mask: radial-gradient(circle at 50% 50%, transparent 0 70%, #000 71%);
+        opacity: .28; filter: drop-shadow(0 0 10px rgba(57,255,20,.45));
+      }
+      .omni-core { position: absolute; inset: 12%; border-radius: 50%; z-index: 0;
+        background: radial-gradient(60% 60% at 50% 40%, rgba(57,255,20,.18), rgba(255,255,255,.08) 60%, rgba(255,255,255,.06));
+        border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 24px rgba(34,197,94,.18);
+      }
+      .omni-core { position: absolute; inset: 12%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.12)); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+  .omni-avatar { width: 68%; height: 68%; object-fit: cover; filter: drop-shadow(0 12px 28px rgba(0,0,0,.35)); transition: transform .25s ease, opacity .25s ease; z-index: 5; border-radius: 50%; position: relative; background: radial-gradient(circle at 50% 45%, #1d2b24, #0d1210 70%); }
+  /* Side preview rings */
+  .omni-peek { position: absolute; top: 50%; width: 28%; aspect-ratio: 1/1; border-radius: 50%; overflow: hidden; opacity: .18; pointer-events: none; z-index: 2; transition: opacity .35s ease, transform .35s ease; background: radial-gradient(circle at 50% 55%, rgba(0,0,0,.65), rgba(0,0,0,.85)); }
+  .omni-peek .peek-avatar { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: brightness(.45) contrast(.95) saturate(.7); }
+  .omni-peek::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(57,255,20,.28), 0 0 6px rgba(34,197,94,.25); pointer-events: none; }
+  /* Add ring appearance & pulse to previews */
+  .omni-peek::before { content:""; position:absolute; inset:0; border-radius:50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,0) calc(58% - 2px), #39ff1450 58%, #39ff14 59%, #39ff14 62%, rgba(0,0,0,0) 63%);
+    box-shadow: 0 0 12px #22c55e50, inset 0 0 10px #22c55e40;
+    animation: ringPulse 3.2s ease-in-out infinite;
+    opacity:.75;
+  }
+  .omni-peek-left { left: -6%; transform: translate(-16%, -50%) scale(.76); }
+  .omni-peek-right { right: -6%; transform: translate(16%, -50%) scale(.76); }
+  .omni-peek-left.show { opacity: .38; transform: translate(-6%, -50%) scale(.9); }
+  .omni-peek-right.show { opacity: .38; transform: translate(6%, -50%) scale(.9); }
+      /* In-dial name label: plain glowing text (no box/border) */
+      .omni-label { position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%) translateY(8px);
+        font-weight: 700; text-transform: uppercase; font-size: clamp(.7rem, 1.9vw, .95rem); letter-spacing: .08em;
+        color: #d9ffe6; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+        text-shadow: 0 0 6px #22c55e66, 0 0 18px #22c55e40;
+      }
+      .omni-label.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .omni-label.neon { background:none; border:none; padding:0; box-shadow:none; backdrop-filter:none; }
+      .omni-label.neon.show { animation:none; }
+      /* Pulse animation for rings */
+      @keyframes ringPulse { 0%,100% { box-shadow: 0 0 18px #22c55e80, inset 0 0 12px #22c55e66; } 50% { box-shadow: 0 0 32px #22c55ebb, inset 0 0 20px #22c55e99; } }
+      /* Spin only the ring/ticks so avatar remains fixed */
+      .omni-dial.spin-right .omni-ring,
+      .omni-dial.spin-right .omni-ring::after { animation: dialPulseRight .35s ease; }
+      .omni-dial.spin-left .omni-ring,
+      .omni-dial.spin-left .omni-ring::after  { animation: dialPulseLeft .35s ease; }
+      @keyframes dialPulseRight { 0%{transform:rotate(0)} 50%{transform:rotate(120deg)} 100%{transform:rotate(0)} }
+      @keyframes dialPulseLeft  { 0%{transform:rotate(0)} 50%{transform:rotate(-120deg)} 100%{transform:rotate(0)} }
+  .omni-name { text-align: center; font-weight: 700; color: var(--text-primary); letter-spacing: .02em; display: none; }
+  /* removed full-screen overlay styles */
+  </style>
+</head>
+<body>
+  <!-- CORA Loader (Ring Water Fill) -->
+  <div id="coraLoader" class="cora-loader" aria-live="polite" aria-busy="true">
+    <div class="loader-inner">
+      <!-- Circular container with rising water fill -->
+      <div class="loader-liquid" aria-hidden="true">
+        <div class="liquid-wrap">
+          <div class="liquid-fill"></div>
+          <div class="wave wave1"></div>
+          <div class="wave wave2"></div>
+        </div>
+      </div>
+      <!-- Thin ring outline -->
+      <div class="loader-ring" aria-hidden="true"></div>
+      <!-- Octopus mark centered above -->
+      <img class="loader-logo" src="image/cora-octo.png" alt="CORA loading">
+      <div class="loader-text">Loading</div>
+    </div>
+  </div>
+  
+  <div id="top"></div>
+  
+  <!-- Top Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="home.html" aria-label="CORA Home">
+        <img class="brand-badge" src="image/cora-octo.png" alt="CORA">
+        <span>CORA</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#top">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#team">Team</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="cta" href="dashboard.html"><span class="material-symbols-outlined">login</span> Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Create • Organize • Revise • App</div>
+  <div class="tagline">The Future Of Short Notes</div>
+      <p class="subhead">CORA is an innovative learning tool designed to transform how students engage with their studies.Built around the three core pillars of learning - Create, Organize, and Revise - CORA</p>
+      <div class="hero-actions">
+        <a class="cta" href="dashboard.html"><span class="material-symbols-outlined">rocket</span> Launch Dashboard</a>
+        <a class="nav-link" style="padding:10px 14px;border:1px solid var(--glass-border);" href="#features">Explore Features</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+  <img class="hero-illustration" src="image/cora-octo.png" alt="CORA illustration" onerror="this.style.opacity=0; this.parentElement.textContent='(Add image/cora-octo.png)';">
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container split">
+      <div class="glass-panel">
+  <h2 class="section-title" style="margin-top:0; font-size: clamp(2rem, 4vw, 2.6rem);">About CORA</h2>
+  <p class="muted" style="font-size: 1.1rem; line-height: 1.75;">CORA is a modern learning workspace that blends interactive science labs, a versatile Creative Canvas, and practical STEM visualizers. It’s built to make concepts click through hands-on exploration and clean, distraction‑free design.</p>
+  <p class="muted" style="font-size: 1.1rem; line-height: 1.75;">Whether you’re a student, a teacher, or a curious creator, CORA helps you learn by doing—experiment, visualize, annotate, and collaborate, all in one place.</p>
+      </div>
+      <div class="glass-panel">
+        <h3 style="margin-top:0; font-size: clamp(2rem, 4vw, 2.6rem);">Why CORA</h3>
+        <ul class="muted" style="line-height:1.8; padding-left: 18px;">
+          <li>Active learning with interactive labs and visual tools.</li>
+          <li>Clarity-first design to keep focus on understanding.</li>
+          <li>From notes to simulations—create, organize, and revise fast.</li>
+          <li>Community and resources that support real progress.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section-title">Everything you need to learn</h2>
+          <p class="muted" style="margin-bottom:20px; max-width:70ch;">Built for students and teachers: hands-on labs, visual tools, and a supportive community. CORA helps you go from curiosity to mastery with clarity and speed.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-head"><span class="material-symbols-outlined icon">science</span><h3>CORA Virtual Lab</h3></div>
+          <p class="muted">Explore experiments safely. Try molecular bonding in Chemistry and projectile motion in Physics with beautiful, interactive visuals.</p>
+
+        </div>
+        <div class="feature-card">
+          <div class="feature-head"><span class="material-symbols-outlined icon">brush</span><h3>Creative Canvas</h3></div>
+          <p class="muted">A modern canvas for notes, diagrams, and designs. (Temporarily unavailable)</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-head"><span class="material-symbols-outlined icon">image</span><h3>Image Insight</h3></div>
+          <p class="muted">Drag-and-drop images, mark regions, label findings, and export. (Removed)</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-head"><span class="material-symbols-outlined icon">group</span><h3>Cora Club</h3></div>
+          <p class="muted">Join a supportive community. Share projects, ask questions, and collaborate on challenges in real time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team" class="section">
+    <div class="container">
+      <h2 class="section-title">The Team</h2>
+      <p class="muted" style="margin-bottom:20px;">We’re an education‑first crew focused on clarity, creativity, and real understanding.</p>
+      <div class="omni-wrap">
+        <button id="omniPrev" class="omni-btn" aria-label="Previous avatar"><span class="material-symbols-outlined">chevron_left</span></button>
+  <div class="omni-dial" aria-live="polite">
+          <div class="omni-ring" aria-hidden="true"></div>
+          <div class="omni-core" aria-hidden="true"></div>
+          <img id="omniAvatar" class="omni-avatar" src="image/rumeth.jpg" alt="RUMETH" onerror="this.style.opacity=1;this.style.outline='2px solid #ff4d6d';this.style.objectFit='contain';this.alt='RUMETH IMAGE MISSING';" />
+          <div id="omniLabel" class="omni-label" aria-live="polite" aria-atomic="true"></div>
+          <!-- Side preview rings (hidden by default) -->
+          <div id="omniPeekLeft" class="omni-peek omni-peek-left" aria-hidden="true">
+            <img id="omniPeekImgLeft" class="peek-avatar" alt="Preview left" />
+          </div>
+          <div id="omniPeekRight" class="omni-peek omni-peek-right" aria-hidden="true">
+            <img id="omniPeekImgRight" class="peek-avatar" alt="Preview right" />
+          </div>
+        </div>
+        <button id="omniNext" class="omni-btn" aria-label="Next avatar"><span class="material-symbols-outlined">chevron_right</span></button>
+      </div>
+  <div id="omniName" class="omni-name">RUMETH</div>
+    </div>
+  </section>
+
+  <!-- Tech Stacks -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Tech Stack Used</h2>
+      <p class="muted" style="margin-bottom:20px;">Core tools that power CORA.</p>
+      <div class="subjects">
+        <div class="subject-card tech-card"><span class="material-symbols-outlined tech-icon" style="font-variation-settings:'FILL' 1;">brush</span><div class="tech-label">Rough.js</div></div>
+        <div class="subject-card tech-card"><span class="material-symbols-outlined tech-icon" style="font-variation-settings:'FILL' 1;">gesture</span><div class="tech-label">Paper.js</div></div>
+        <div class="subject-card tech-card"><span class="material-symbols-outlined tech-icon" style="font-variation-settings:'FILL' 1;">picture_as_pdf</span><div class="tech-label">PDF.js</div></div>
+        <div class="subject-card tech-card"><span class="material-symbols-outlined tech-icon" style="font-variation-settings:'FILL' 1;">terminal</span><div class="tech-label">Node.js</div></div>
+        <div class="subject-card tech-card"><span class="material-symbols-outlined tech-icon" style="font-variation-settings:'FILL' 1;">language</span><div class="tech-label">HTML5</div></div>
+        <div class="subject-card tech-card"><span class="material-symbols-outlined tech-icon" style="font-variation-settings:'FILL' 1;">style</span><div class="tech-label">CSS3</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container split">
+      <div class="glass-panel">
+        <h2 class="section-title" style="margin-top:0">Contact</h2>
+        <p class="muted">Have questions or ideas? Reach out or drop a message via the community.</p>
+        <p class="muted">Email: <a class="nav-link" href="mailto:hello@cora.example">hello@cora.example</a></p>
+  <p class="muted">Community: <a class="nav-link" href="cora-club.html">Join Cora Club →</a></p>
+      </div>
+      <div class="glass-panel">
+        <h3 style="margin-top:0">Quick message</h3>
+        <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll get back to you.');">
+          <div style="display:grid; gap:10px;">
+            <input type="text" placeholder="Your name" required style="background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;padding:10px;color:var(--text-primary);">
+            <input type="email" placeholder="Email" required style="background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;padding:10px;color:var(--text-primary);">
+            <textarea placeholder="Message" required rows="4" style="background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;padding:10px;color:var(--text-primary);"></textarea>
+            <button class="cta" type="submit"><span class="material-symbols-outlined">send</span> Send</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why CORA / Educational Value -->
+  <section class="section">
+    <div class="container split">
+      <div class="glass-panel">
+        <h3 style="margin-top:0">Why CORA works</h3>
+        <ul class="muted" style="line-height:1.8; padding-left: 18px;">
+          <li>Active learning with experiments you can see and manipulate.</li>
+          <li>Visual thinking tools that connect concepts to real outcomes.</li>
+          <li>Clean, modern interface to keep focus on ideas, not clutter.</li>
+          <li>Community support to keep motivation high and learning social.</li>
+        </ul>
+      </div>
+      <div class="glass-panel">
+        <h3 style="margin-top:0">Who it’s for</h3>
+        <ul class="muted" style="line-height:1.8; padding-left: 18px;">
+          <li>Students building strong foundations in STEM and the arts.</li>
+          <li>Teachers who want quick, visual demos and class activities.</li>
+          <li>Clubs and teams collaborating on competitions and projects.</li>
+          <li>Curious minds who learn best by creating.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Bar -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-bar">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px;">Get started free</div>
+          <div class="muted">Open the dashboard to explore tools, labs, and the community.</div>
+        </div>
+        <a class="cta" href="dashboard.html"><span class="material-symbols-outlined">login</span> Open Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+  <div>© <span id="year"></span> CORA — Byte Busters</div>
+      <div style="display:flex; gap:12px;">
+        <a class="nav-link" href="dashboard.html#settings-page">Settings</a>
+  <a class="nav-link" href="cora-club.html">Community</a>
+        <a class="nav-link" href="coralab.html">CORA Lab</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // Hide CORA loader when page is ready
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('coraLoader');
+      if (!loader) return;
+      // brief delay to allow ring fill to be seen
+      setTimeout(() => {
+        loader.classList.add('hide');
+        setTimeout(() => loader.remove(), 600);
+      }, 1600);
+    });
+
+    // Avatar slider logic (with in-dial label, no fullscreen overlay)
+    (function() {
+      const avatars = [
+        // Adjust objectPosition to better center each image inside the circular frame
+  { src: 'image/rumeth.jpg', name: 'RUMETH', pos: '50% 42%' },
+  { src: 'image/dineth.jpg', name: 'DINETH', pos: '50% 42%' },
+  { src: 'image/lesan.jpeg', name: 'LESAN', pos: '50% 42%' },
+  { src: 'image/vikum.jpeg', name: 'VIKUM', pos: '50% 52%', size: '60%' }
+      ];
+      const img = document.getElementById('omniAvatar');
+      const nameEl = document.getElementById('omniName'); // hidden but kept for a11y
+      const dial = document.querySelector('.omni-dial');
+  const btnPrev = document.getElementById('omniPrev');
+  const btnNext = document.getElementById('omniNext');
+  const labelEl = document.getElementById('omniLabel');
+  const peekLeft = document.getElementById('omniPeekLeft');
+  const peekRight = document.getElementById('omniPeekRight');
+  const peekImgLeft = document.getElementById('omniPeekImgLeft');
+  const peekImgRight = document.getElementById('omniPeekImgRight');
+      if (!img || !nameEl || !dial || !btnPrev || !btnNext) return;
+
+  let i = 0;
+  let teamInView = true; // force visible so label always shows
+
+      // Ensure initial object position & size match first slide
+      if (img) {
+        img.style.objectPosition = avatars[0].pos || '50% 50%';
+        img.style.width = avatars[0].size || '68%';
+        img.style.height = avatars[0].size || '68%';
+      }
+
+      function showLabel(text) {
+        if (!labelEl) return;
+        labelEl.textContent = text;
+        labelEl.classList.add('neon','show');
+      }
+
+      function updatePreviews() {
+        if (!peekLeft || !peekRight) return;
+        const nextIndex = (i + 1) % avatars.length;
+        const prevIndex = (i - 1 + avatars.length) % avatars.length;
+        const nextSlide = avatars[nextIndex];
+        const prevSlide = avatars[prevIndex];
+        if (peekImgRight && nextSlide) {
+          peekImgRight.src = nextSlide.src;
+          peekImgRight.alt = nextSlide.name;
+          peekImgRight.style.objectPosition = nextSlide.pos || '50% 50%';
+        }
+        if (peekImgLeft && prevSlide) {
+          peekImgLeft.src = prevSlide.src;
+          peekImgLeft.alt = prevSlide.name;
+          peekImgLeft.style.objectPosition = prevSlide.pos || '50% 50%';
+        }
+        // Ensure they are shown persistently
+        peekLeft.classList.add('show');
+        peekRight.classList.add('show');
+      }
+
+  function update(dir) {
+  // update previews (they stay visible until next change)
+  updatePreviews();
+        i = (i + dir + avatars.length) % avatars.length;
+        img.style.opacity = '0';
+        img.style.transform = 'scale(.96)';
+        setTimeout(() => {
+          const slide = avatars[i];
+          img.style.display = 'block';
+          img.src = slide.src;
+          img.alt = slide.name;
+          nameEl.textContent = slide.name;
+          // Apply per-slide focal point & optional size (to reduce cropping for some images)
+          img.style.objectPosition = slide.pos || '50% 50%';
+          img.style.width = slide.size || '68%';
+          img.style.height = slide.size || '68%';
+          showLabel(slide.name);
+          img.style.opacity = '1';
+          img.style.transform = 'scale(1)';
+        }, 150);
+        dial.classList.remove('spin-left', 'spin-right');
+        void dial.offsetWidth;
+        dial.classList.add(dir > 0 ? 'spin-right' : 'spin-left');
+  // After main image finishes swapping, refresh previews for new position
+  setTimeout(updatePreviews, 220);
+      }
+
+      btnPrev.addEventListener('click', () => { update(-1); resetAuto(); });
+      btnNext.addEventListener('click', () => { update(1); resetAuto(); });
+
+  const AUTOPLAY_MS = 3200;
+      let autoId = setInterval(() => update(1), AUTOPLAY_MS);
+      function resetAuto() {
+        clearInterval(autoId);
+        autoId = setInterval(() => update(1), AUTOPLAY_MS);
+      }
+
+      const wrap = document.querySelector('.omni-wrap');
+  if (wrap) {
+        wrap.addEventListener('pointerenter', () => clearInterval(autoId));
+        wrap.addEventListener('pointerleave', resetAuto);
+      }
+
+      // Observe Team section visibility to show label when it enters view
+  const teamSection = document.getElementById('team');
+  // Initial previews and label
+  updatePreviews();
+  showLabel(avatars[0].name);
+    })();
+  </script>
+</body>
+</html>
